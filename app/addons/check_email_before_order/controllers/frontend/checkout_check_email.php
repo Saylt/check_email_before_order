@@ -13,6 +13,9 @@ if (!defined('AJAX_REQUEST')) {
 
 if ($mode === 'check_email') {
     $params = $_REQUEST;
+    if (empty($params['email'])) {
+        return;
+    }
     $auth = Tygh::$app['session']['auth'];
     if (!$auth['user_id'] && fn_is_user_exists(0, $params)) {
         /** @var \Tygh\Ajax $ajax */
